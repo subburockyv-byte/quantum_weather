@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Weather</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+</head>
+<body>
+
+  <!-- VIEW 1: HOME SELECTION -->
+  
+
+  <!-- VIEW 2: RESULTS DASHBOARD -->
+  <div id="results-view" class="hidden">
+      
+      <!-- HEADER -->
+      <header class="dynamic-header">
+        <div class="city-name" id="city-name">--</div>
+        <div class="current-temp" id="current-temp">--</div>
+        <div class="description" id="weather-desc">--</div>
+        <div class="high-low" id="high-low">--</div>
+      </header>
+
+      <!-- CORE INFO GRID -->
+      <div id="main-info-grid">
+        
+        <!-- 10 DAY FORECAST -->
+        <div class="card tile-10-day">
+          <h3>7-Day Forecast</h3>
+          <div id="forecast-container">
+             <!-- JS Injected -->
+          </div>
+        </div>
+
+        <!-- MAP -->
+        <div class="card tile-map" style="position: relative; padding: 0; overflow: hidden;">
+            <div id="map" style="width: 100%; height: 100%; z-index: 1;"></div>
+            <div class="caption" style="position: absolute; top: 10px; left: 10px; z-index: 400; background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 4px;">Live Map</div>
+        </div>
+
+        <!-- TILES -->
+        <div class="card tile-uv">
+          <h3>UV Index</h3>
+          <div class="tile-value" id="uv-val">--</div>
+          <div style="height: 4px; background: linear-gradient(90deg, green, yellow, red); width: 100%; border-radius: 2px;"></div>
+        </div>
+        
+        <div class="card tile-sunrise">
+          <h3>Sunset</h3>
+          <div class="tile-value" id="sunset-val">--</div>
+          <div style="font-size: 0.9rem; opacity: 0.7;" id="sunrise-val">Sunrise: --</div>
+        </div>
+
+        <div class="card tile-wind">
+          <h3>Wind</h3>
+          <div class="tile-value" id="wind-val">--</div>
+        </div>
+
+        <div class="card tile-humidity">
+          <h3>Humidity</h3>
+          <div class="tile-value" id="humidity-val">--</div>
+        </div>
+
+        <div class="card tile-visibility">
+            <h3>Visibility</h3>
+            <div class="tile-value" id="visibility-val">--</div>
+        </div>
+
+        <div class="card tile-pressure">
+            <h3>Pressure</h3>
+            <div class="tile-value" id="pressure-val">--</div>
+        </div>
+      </div>
+
+      <!-- ML SECTION -->
+      <section class="param-section fade-section">
+        <h2>Parameter Trends (ML Analysis)</h2>
+        <div class="grid-4">
+            <div class="card"><h3>Temp Trend</h3><canvas id="tempChart"></canvas></div>
+            <div class="card"><h3>Humidity</h3><canvas id="humChart"></canvas></div>
+            <div class="card"><h3>Rainfall</h3><canvas id="rainTrendChart"></canvas></div>
+            <div class="card"><h3>Wind</h3><canvas id="windTrendChart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- COMPARISON SECTION -->
+      <section class="comparison-section fade-section">
+        <h2>Model Performance & Quantum Analysis</h2>
+        <div class="grid-4">
+          <div class="card" style="grid-column: span 2;">
+            <h3>Accuracy Comparison</h3>
+            <canvas id="accuracyChart"></canvas>
+          </div>
+          <div class="card">
+            <h3>Rain Prediction</h3>
+            <canvas id="rainChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUANTUM CIRCUIT -->
+      <section class="fade-section" style="max-width: 1400px; margin: 20px auto; width: 95%;">
+        <h2>Quantum Circuit Diagram</h2>
+        <div class="card" style="display: flex; justify-content: center; background: white;">
+           <!-- SVG Circuit Mock -->
+           <svg viewBox="0 0 400 150" width="100%" height="200">
+               <line x1="50" y1="40" x2="350" y2="40" stroke="black" stroke-width="2"/>
+               <line x1="50" y1="100" x2="350" y2="100" stroke="black" stroke-width="2"/>
+               <rect x="80" y="20" width="40" height="40" fill="#9ecae1" stroke="black"/>
+               <text x="100" y="45" text-anchor="middle" font-family="monospace">H</text>
+               <circle cx="180" cy="40" r="5" fill="black"/>
+               <line x1="180" y1="40" x2="180" y2="100" stroke="black" stroke-width="2"/>
+               <circle cx="180" cy="100" r="10" fill="none" stroke="black" stroke-width="2"/>
+               <rect x="280" y="20" width="40" height="40" fill="black"/>
+               <rect x="280" y="80" width="40" height="40" fill="black"/>
+           </svg>
+        </div>
+      </section>
+
+      <footer>©️ 2025 Weather Forecasting with Quantum ML</footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

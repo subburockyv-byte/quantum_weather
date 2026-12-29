@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Forecast - Quantum ML Predictions</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom, #eef2f7, #dce3f0);
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      background: #d7e4ff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 25px;
+      font-size: 35px;
+      color: #4f6fe8;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: #2c3a66;
+    }
+
+    p.subtitle {
+      margin: 5px 0 30px;
+      font-size: 15px;
+      color: #7683a1;
+      font-weight: 400;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      padding: 40px 35px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      text-align: left;
+    }
+
+    label {
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #3d4b6e;
+      display: block;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d7dce5;
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 22px;
+      background: #f9fafc;
+      color: #3d4b6e;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #8ea6ff;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #7b94f5;
+    }
+
+    .footer {
+      margin-top: 22px;
+      font-size: 13px;
+      color: #7c89a8;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <div class="logo">☁️</div>
+    <h1>Weather Forecast</h1>
+    <p class="subtitle">with Quantum ML Predictions</p>
+
+    <div class="container">
+      <form action="/results" method="POST">
+        
+        <label>Select City</label>
+        <select name="city" required>
+          <option value="">Choose a city</option>
+          <option>Chennai</option>
+          <option>Mumbai</option>
+          <option>Bangalore</option>
+          <option>Hyderabad</option>
+          <option>Mangalore</option>
+          <option>Pune</option>
+          <option>Delhi</option>
+          <option>Mysore</option>
+        </select>
+
+        <label>Select Backend</label>
+        <select name="backend">
+          <option value="ibmq_qasm_simulator">ibmq_qasm_simulator</option>
+          <option value="ibm_fez">ibm_fez</option>
+          <option value="ibm_torino">ibm_torino</option>
+          <option value="ibm_marrakesh">ibm_marrakesh</option>
+        </select>
+
+        <button type="submit">Get Forecast</button>
+
+      </form>
+    </div>
+
+    <p class="footer">Powered by Quantum Machine Learning</p>
+  </div>
+
+</body>
+</html>

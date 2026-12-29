@@ -1,0 +1,229 @@
+/* KEYFRAMES FOR ANIMATIONS */
+@keyframes twinkling {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+@keyframes cloud-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 100% 0; }
+}
+
+/* BASE STYLES */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  transition: background-color 1s ease, color 1s ease;
+  min-height: 100vh;
+  overflow-x: hidden; /* Prevent horizontal scroll from star field/clouds */
+}
+h1, h2, h3 { color: inherit; font-weight: 300; }
+.scroll-container { 
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.caption { font-size: 0.8rem; opacity: 0.8; margin-bottom: 5px; text-transform: uppercase; }
+
+/* ------------------------------------------------ */
+/* DYNAMIC BACKGROUNDS (The visual key to replication) */
+/* ------------------------------------------------ */
+
+/* 🌙 NIGHT / MOSTLY CLEAR (Hosapete screenshot) */
+.weather-night, .weather-mostly-clear {
+  background: linear-gradient(180deg, #182846 0%, #303b57 100%); /* Slightly deeper blue */
+  color: #fff;
+  position: relative;
+}
+
+/* --- STAR FIELD EFFECT (Pure CSS) --- */
+.weather-night::before, .weather-mostly-clear::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  z-index: -1;
+  pointer-events: none;
+  
+  /* Using a background image to simulate cloud texture */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' seed='100'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23182846'/%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='0.2' fill='%23a1a1a1'/%3E%3C/svg%3E");
+  background-size: 200% 100%;
+  animation: cloud-move 120s linear infinite;
+
+  /* Star Field (Overlaying the clouds) - Use many points for density */
+  box-shadow: 
+      20px 20px 1px #fff, 100px 80px 1px #fff, 150px 150px 1px #fff, 250px 20px 1px #fff, 300px 300px 1px #fff,
+      400px 50px 1px #fff, 550px 250px 1px #fff, 600px 100px 1px #fff, 750px 400px 1px #fff, 850px 600px 1px #fff,
+      10px 400px 1px #fff, 900px 100px 1px #fff, 1100px 500px 1px #fff, 1300px 300px 1px #fff, 10px 10px 1px #fff, 1300px 700px 1px #fff;
+  
+  opacity: 0.8;
+  animation: twinkling 3s infinite alternate;
+}
+
+/* ☀️ DAY / CLEAR (Placeholder for contrast) */
+.weather-sunny, .weather-partly-cloudy {
+  background: linear-gradient(180deg, #87c6f0 0%, #dceeff 100%);
+  color: #000;
+}
+.weather-sunny h1, .weather-sunny h2, .weather-sunny h3 { color: #000; }
+.weather-sunny .caption { color: #333; opacity: 0.7; }
+.weather-partly-cloudy h1, .weather-partly-cloudy h2, .weather-partly-cloudy h3 { color: #000; }
+.weather-partly-cloudy .caption { color: #333; opacity: 0.7; }
+
+/* ------------------------------------------------ */
+/* LAYOUT AND ELEMENTS */
+/* ------------------------------------------------ */
+
+/* HEADER ELEMENTS (City, Temp, High/Low) */
+.dynamic-header {
+  padding-top: 50px;
+  padding-bottom: 20px;
+  position: relative;
+  z-index: 10;
+}
+.dynamic-header .city-name { font-size: 3rem; font-weight: 300; margin-bottom: 5px; }
+.dynamic-header .current-temp { font-size: 7rem; font-weight: 200; line-height: 1; }
+.dynamic-header .description { font-size: 1.5rem; font-weight: 300; opacity: 0.8; }
+.dynamic-header .high-low { font-size: 1.2rem; font-weight: 400; opacity: 0.8; }
+.wind-gusts-banner { 
+  font-size: 0.95rem; 
+  opacity: 0.9; 
+  margin: 10px auto 30px;
+  width: 90%;
+  max-width: 1400px;
+  text-align: left;
+  padding-left: 20px;
+}
+
+/* CORE CONTENT TILES (The Frosted Glass Look) */
+.card {
+  /* Frosted Glass Effect */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px); 
+  border-radius: 18px; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  padding: 20px;
+  text-align: left;
+  color: inherit;
+  line-height: 1.5;
+}
+
+/* MAIN INFO GRID */
+#main-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr; /* Four main columns wide */
+  grid-template-rows: auto;
+  gap: 15px;
+  width: 95%;
+  max-width: 1400px;
+  margin: 30px auto;
+}
+
+/* SPECIFIC TILE SIZING & PLACEMENT (Matching Hosapete screenshot) */
+.tile-10-day { grid-column: span 1; grid-row: span 3; padding: 15px; }
+.tile-map { 
+  grid-column: span 2; 
+  grid-row: span 2; 
+  padding: 0; 
+  overflow: hidden;
+  position: relative; /* For caption overlay */
+}
+.tile-map img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+
+/* Single column/row tiles */
+.tile-uv, .tile-sunrise, .tile-precipitation, .tile-feels-like, .tile-wind, .tile-humidity, .tile-visibility, .tile-pressure, .tile-averages, .tile-moon {
+  grid-column: span 1; 
+  grid-row: span 1; 
+}
+
+/* TILE CONTENT STYLES */
+.tile-value { font-size: 2.5rem; font-weight: 400; line-height: 1; margin: 5px 0 10px; }
+.tile-low-high { display: flex; justify-content: space-between; font-size: 0.9rem; opacity: 0.8; }
+.tile-sunrise .progress-bar { height: 4px; background: rgba(255, 255, 255, 0.3); border-radius: 2px; margin: 10px 0; }
+
+/* 10-DAY FORECAST LIST STYLING */
+.day-forecast-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.1rem;
+}
+.day-forecast-row:last-child { border-bottom: none; }
+.day-forecast-day { width: 20%; text-align: left; font-weight: 500; }
+.day-forecast-icon { width: 15%; text-align: center; font-size: 1.5rem; }
+.day-forecast-low { width: 15%; text-align: right; opacity: 0.7; }
+.day-forecast-bar-container { width: 40%; height: 6px; border-radius: 3px; margin: 0 10px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.day-forecast-bar { height: 100%; background: linear-gradient(to right, #6d93d4, #ffb84d); border-radius: 3px; }
+.day-forecast-high { width: 10%; text-align: right; font-weight: 500; }
+
+
+/* 12-HOUR FORECAST TIMELINE */
+#forecast-timeline {
+  width: 95%;
+  margin: 30px auto;
+  padding: 10px 0;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.timeline-item {
+  display: inline-block;
+  padding: 0 15px;
+  text-align: center;
+  font-size: 1rem;
+  opacity: 0.9;
+  vertical-align: top;
+}
+.timeline-item-icon { font-size: 2rem; margin: 5px 0; display: block; }
+.timeline-item-temp { font-weight: 500; margin-top: 5px; display: block; }
+
+/* ML/QUANTUM SECTION STYLES */
+.param-section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+  padding: 0 20px;
+}
+.comparison-section .comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+  padding: 0 20px;
+}
+.comparison-section .comparison-grid .card:nth-child(1) {
+  grid-column: span 2; /* Main chart spanning two columns */
+  padding: 30px;
+}
+.comparison-section .comparison-grid .card pre {
+  text-align: left;
+}
+
+
+/* FADE ANIMATION */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+footer { 
+  margin-top: 50px; 
+  padding: 20px; 
+  font-size: 0.85rem; 
+  color: inherit;
+  opacity: 0.6;
+}
