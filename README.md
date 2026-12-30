@@ -42,6 +42,8 @@ python app.py
 An IBM Quantum API key is required. Open the address shown in the terminal.
 
 Results
+<img width="2570" height="710" alt="image" src="https://github.com/user-attachments/assets/366eef68-48fe-4819-8e18-4019b090c990" />
+
 
 Sample run for Delhi:
 
