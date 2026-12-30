@@ -44,35 +44,28 @@ An IBM Quantum API key is required. Open the address shown in the terminal.
 Results
 <img width="2570" height="710" alt="image" src="https://github.com/user-attachments/assets/366eef68-48fe-4819-8e18-4019b090c990" />
 
+<img width="551" height="480" alt="image" src="https://github.com/user-attachments/assets/a0157530-a0ca-43f8-b79b-a5ba57aa3fbb" />
 
 Sample run for Delhi:
 
 Measure	Classical	QSVC
+<img width="1130" height="496" alt="image" src="https://github.com/user-attachments/assets/d7ce14e4-bd5f-459f-b81c-8c5eb9a71636" />
+
 Accuracy	68.24%	71.28%
 Computation time	1.58 s	1.03 s
 
 In this test QSVC scored about 3 percentage points higher. This is one city and does not prove a general quantum advantage.
 
 Screenshots
-Weather dashboard
+<img width="711" height="528" alt="image" src="https://github.com/user-attachments/assets/7da69fe9-95f8-49ba-b5d6-f4887cc39df4" />
 
-Weather dashboard for Delhi
-
-Weather parameters
-
-Weather parameter charts
-
-Accuracy and computation time
-
-Accuracy and time comparison
-
-All models
-
-Accuracy of all models and QSVC rain chart
-
-Quantum analysis
 
 Quantum comparison and circuit diagram
+<img width="416" height="238" alt="image" src="https://github.com/user-attachments/assets/f539ef94-c249-40ae-a801-0cfd8c4bf5f9" />
+
+<img width="1217" height="615" alt="image" src="https://github.com/user-attachments/assets/ebc3734c-ab78-45d0-8e38-e7295f822a1f" />
+
+
 
 Limitations
 Predicts only Rain / No Rain
